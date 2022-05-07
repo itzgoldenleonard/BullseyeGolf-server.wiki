@@ -1,0 +1,1 @@
+Welcome to the BullseyeGolf-server wiki! This is mainly meant for developers.
