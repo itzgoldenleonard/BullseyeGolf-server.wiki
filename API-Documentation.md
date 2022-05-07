@@ -1,9 +1,10 @@
 This server is a REST API. Here are the routes and what they return. Everything is in the json format.
 
+# User (doesn't require authentication)
+
 <details>  <summary> /user/ <b>(GET)</b> </summary>
 Returns an array of all the tournaments on the server in the `ShortTournament` schema.
 
-# User (doesn't require authentication)
 ```json
 [
     {
