@@ -1,6 +1,7 @@
 # Install dependencies
 
 Dependencies are:
+* git
 * docker
 * docker-compose
 
