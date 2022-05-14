@@ -34,4 +34,9 @@ git pull
 docker-compose build
 ```
 
+# Obtaining a certificate
+
+You need a certificate. The easiest way to get one is by using lets encrypt. The fullchain certificate needs to be linked to `nginx/certs`
+
 # Running on startup
+
