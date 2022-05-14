@@ -10,6 +10,8 @@ usermod -aG $USER docker
 reboot
 ```
 
+*Note: I've had permission issues with moby-engine, it's probably best to use the official docker-ce engine for development. If you've previously used moby-engine you have to delete the containers made with it using `docker container prune && docker system prune`*
+
 # Setting up
 
 Clone the repo
@@ -24,4 +26,25 @@ Build the testing image and start it up
 ```
 docker-compose build
 docker-compose up
+```
+
+# Creating a self signed certificate
+
+The proxy won't start without a certificate. You could get one from a real CA, but for development it's easier to self sign one and manually trust it with whatever devices you use for testing. 
+
+The certificates go in `nginx/certs` by default. Use these commands to generate them
+
+```
+openssl genrsa > privkey.pem
+openssl req -new -x509 -addext "subjectAltName = IP:127.0.0.1,IP:<your local ip>" -key privkey.pem > fullchain.pem
+```
+
+## Trusting the certificate system wide (optional)
+
+Usually you can trust the certificate or disable certificate checking with the program you're using to test. But some programs like node.js require the certificate to be trusted by your os. This is how to do that on fedora based systems (CentOS, RHEL etc.)
+
+```
+openssl x509 -outform der -in fullchain.pem -out bullseyegolf.crt
+sudo mv bullseyegolf.crt /etc/pki/ca-trust/source/anchors/
+sudo update-ca-trust extract
 ```
