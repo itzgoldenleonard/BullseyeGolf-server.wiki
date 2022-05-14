@@ -10,13 +10,13 @@ Dependencies are:
 Clone the repo
 
 ```bash
-git clone --depth=1 https://github.com/itzgoldenleonard/bullseyegolf-server
+git clone --depth=1 https://github.com/itzgoldenleonard/bullseyegolf-server /opt/bullseyegolf
 ```
 
 Build the docker image
 
 ```bash
-cd bullseyegolf-server
+cd /opt/bullseyegolf
 docker-compose build
 ```
 
@@ -40,3 +40,9 @@ You need a certificate. The easiest way to get one is by using lets encrypt. The
 
 # Running on startup
 
+Run these commands (as root)
+
+```
+ln bullseyegolf-server.service /etc/systemd/system/bullseyegolf-server.service
+systemctl enable bullseyegolf-server
+```
