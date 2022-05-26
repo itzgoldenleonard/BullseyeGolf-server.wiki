@@ -28,12 +28,14 @@ You can now test it with `docker-compose up`
 
 # Updating
 
-To update run the following commands
+To update run the following commands in the installation directory
 
 ```bash
 git pull
 docker-compose build
 ```
+
+Now restart the service *If you followed this whole guide you can use `systemctl restart bullseyegolf-server`*
 
 # Obtaining a certificate
 
