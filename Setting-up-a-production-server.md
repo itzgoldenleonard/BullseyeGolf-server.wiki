@@ -23,8 +23,7 @@ docker-compose build
 
 You can now test it with `docker-compose up`
 
-## Configuration (optional)
-
+*Note: In case you want to set up bullseyegolf light alongside the api server you need to obtain the bullseyegolf light docker image. The instructions for building it can be found in the [bullseyegolf light readme](https://github.com/itzgoldenleonard/bullseyegolf-frontend-light). Then instead of using the regular docker compose file, you should use the compose file named `docker-compose-lighttpd.yml`*
 
 # Updating
 
